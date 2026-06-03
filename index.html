@@ -15,12 +15,14 @@
       background-attachment: fixed;
     }
     
+    /* 🎯 採用更具彈性的排版，確保手機螢幕不變形 */
     #game-container { 
       display: flex; 
       flex-direction: column; 
       height: 100vh; 
       background-color: rgba(15, 15, 20, 0.75); 
       backdrop-filter: blur(4px);
+      overflow: hidden;
     }
 
     #music-toggle {
@@ -42,7 +44,7 @@
     }
 
     #status-panel {
-      height: 20vh;
+      flex: 0 0 17vh; /* 頂部狀態列 */
       background-color: rgba(30, 30, 30, 0.6);
       padding: 8px;
       padding-top: 15px; 
@@ -57,39 +59,47 @@
     .equip-text { font-size: 9px; color: #ddd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     #log-panel {
-      height: 40vh;
+      flex: 0 0 16vh; /* 📉 縮小的文字紀錄區，留下更多空間給畫面 */
       background-color: rgba(10, 10, 10, 0.6);
       overflow-y: auto;
-      padding: 12px;
-      font-size: 14px;
-      line-height: 1.6;
+      padding: 8px 12px;
+      font-size: 13px;
+      line-height: 1.5;
       text-shadow: 1px 1px 2px #000; 
     }
-    .log-entry { margin-bottom: 6px; border-left: 3px solid #777; padding-left: 8px; }
+    .log-entry { margin-bottom: 4px; border-left: 3px solid #777; padding-left: 8px; }
     .crit-text { color: #ff5555; font-weight: bold; border-left-color: #ff2222; text-shadow: 0 0 5px red; } 
     .system-text { color: #ffd700; font-weight: bold; text-shadow: 0 0 5px #b8860b; }
 
     #control-panel {
-      height: 40vh;
+      flex: 1; /* 佔滿剩餘的所有空間 */
       background-color: rgba(25, 25, 25, 0.85);
       padding: 10px;
       display: flex;
       flex-direction: column;
       border-top: 2px solid rgba(212, 175, 55, 0.5);
+      overflow: hidden;
     }
-    #sub-view { flex: 1; overflow-y: auto; padding: 5px; font-size: 13px; }
     
-    .tab-group { display: flex; gap: 3px; width: 100%; border-top: 1px solid #555; padding-top: 5px; min-height: 38px; align-items: center;}
-    .tab-btn { background-color: #444; padding: 6px 2px; font-size: 12px; flex: 1; border: none; color: white; border-radius: 4px; font-weight: bold; }
+    #sub-view { 
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 5px; 
+      font-size: 13px; 
+      position: relative;
+    }
+    
+    .tab-group { flex: 0 0 auto; display: flex; gap: 4px; width: 100%; border-top: 1px solid #555; padding-top: 8px; margin-top: 5px; }
+    .tab-btn { background-color: #444; padding: 10px 4px; font-size: 14px; flex: 1; border: none; color: white; border-radius: 4px; font-weight: bold; }
     .tab-btn.active { background-color: #b8860b; color: #fff; box-shadow: 0 0 5px #b8860b; }
 
     .shop-cat-group { display: flex; gap: 4px; margin-bottom: 8px; background: rgba(0,0,0,0.5); padding: 4px; border-radius: 4px; }
-    .shop-cat-btn { background: #555; border: none; color: white; font-size: 11px; padding: 4px 8px; border-radius: 3px; flex: 1; }
+    .shop-cat-btn { background: #555; border: none; color: white; font-size: 11px; padding: 6px 8px; border-radius: 3px; flex: 1; }
     .shop-cat-btn.active { background: #d4af37; color: black; font-weight: bold; }
 
     button {
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 10px 12px;
+      font-size: 14px;
       background: linear-gradient(180deg, #d4af37, #b8860b);
       color: #111;
       border: 1px solid #fff;
@@ -99,7 +109,7 @@
     }
     button:active { filter: brightness(0.8); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .list-item { background: rgba(0, 0, 0, 0.5); border: 1px solid #444; padding: 6px; margin-bottom: 5px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .list-item { background: rgba(0, 0, 0, 0.5); border: 1px solid #444; padding: 8px; margin-bottom: 5px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
 
     .shake-active { animation: shake 0.3s ease-in-out; }
     @keyframes shake {
@@ -108,46 +118,47 @@
       40%, 80% { transform: translate(4px, -2px); }
     }
 
-    /* 🎬 萬用視覺舞台 */
+    /* 🎬 全新放大的視覺舞台 */
     #scene-stage {
-      height: 15vh;
+      height: 30vh; /* 📈 大幅增加高度 */
       border-radius: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: center;
       align-items: center;
       position: relative;
       overflow: hidden;
-      border: 1px solid #444;
-      box-shadow: inset 0 0 15px #000;
+      border: 2px solid #555;
+      box-shadow: inset 0 0 20px #000, 0 0 10px rgba(0,0,0,0.5);
       background-size: cover;
       background-position: center;
       transition: background-image 0.4s ease-in-out;
     }
     
-    /* 🔥 新增了營地 (camp) 的篝火背景圖 */
     .bg-town { background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop'); }
-    .bg-field { background-image: url('https://images.unsplash.com/photo-1448375240586-882707bf8887?q=80&w=800&auto=format&fit=crop'); }
+    /* 🌲 更新了探索的森林背景圖 */
+    .bg-field { background-image: url('https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?q=80&w=800&auto=format&fit=crop'); }
     .bg-battle { background-image: url('https://images.unsplash.com/photo-1509211604753-43bb22f0808b?q=80&w=800&auto=format&fit=crop'); }
     .bg-camp { background-image: url('https://images.unsplash.com/photo-1506535995048-638aa1b62b77?q=80&w=800&auto=format&fit=crop'); } 
 
     .pixel-sprite {
-      height: 12vh;
+      height: 18vh; /* 📈 放大怪物圖檔比例 */
       image-rendering: pixelated; 
       transition: filter 0.1s, transform 0.1s;
+      object-fit: contain;
     }
     .hit-flash {
       filter: brightness(0.5) sepia(1) hue-rotate(-50deg) saturate(5) !important;
-      transform: translateX(-5px) scale(0.95);
+      transform: translateY(-5px) scale(0.95);
     }
     @keyframes float-up {
       0% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-40px) scale(1.5); }
+      100% { opacity: 0; transform: translateY(-30px) scale(1.3); }
     }
     .damage-text {
       position: absolute;
       color: #ff3333;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: bold;
       text-shadow: 2px 2px 0 #000, -1px -1px 0 #fff;
       animation: float-up 0.8s ease-out forwards;
@@ -197,7 +208,7 @@
   let gameState = { 
     stage: 1, steps: 0, maxSteps: 10, isEndless: false, 
     location: "town", currentTab: "adventure", shopCategory: "medicine", 
-    selectedCharIndex: 0, currentMonster: null 
+    selectedCharIndex: 0, currentMonsters: [] 
   };
 
   let warrior = {
@@ -350,15 +361,15 @@
     const subView = document.getElementById("sub-view");
     const tabsArea = document.getElementById("tabs-area");
 
+    // ⛔ 戰鬥中鎖定，或者顯示精簡的三大核心分頁
     if (gameState.location === "battle") {
-      tabsArea.innerHTML = `<div style="text-align:center; width:100%; color:#ff4d4d; font-size:13px; font-weight:bold;">⚔️ 戰鬥中無法切換選單</div>`;
+      tabsArea.innerHTML = `<div style="text-align:center; width:100%; color:#ff4d4d; font-size:13px; font-weight:bold; padding: 5px 0;">⚔️ 戰鬥中無法切換選單</div>`;
     } else {
+      // 🏰 將原本的五個按鈕精簡為三個，讓介面更寬敞
       tabsArea.innerHTML = `
         <button class="tab-btn ${gameState.currentTab==='adventure'?'active':''}" onclick="switchTab('adventure')">🧭 冒險</button>
         <button class="tab-btn ${gameState.currentTab==='status'?'active':''}" onclick="switchTab('status')">📊 狀態</button>
-        <button class="tab-btn ${gameState.currentTab==='shop'?'active':''}" onclick="switchTab('shop')">🏪 商店</button>
         <button class="tab-btn ${gameState.currentTab==='inventory'?'active':''}" onclick="switchTab('inventory')">🎒 背包</button>
-        <button class="tab-btn ${gameState.currentTab==='tavern'?'active':''}" onclick="switchTab('tavern')">🍻 酒吧</button>
       `;
     }
 
@@ -366,25 +377,40 @@
       let sceneHTML = '';
       let btnHTML = '';
       
-      // 🏕️ 動態場景切換：加入 camp (營地) 狀態判斷
       if (gameState.location === "battle") {
-        let mName = gameState.currentMonster ? gameState.currentMonster.name : "妖獸";
-        let mImg = gameState.currentMonster ? gameState.currentMonster.img : "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png";
-        
+        let count = gameState.currentMonsters.length;
+        let monsterImgsHTML = gameState.currentMonsters.map((m, idx) => `
+           <img id="monster-sprite-${idx}" class="pixel-sprite" src="${m.img}" alt="${m.name}" style="max-width: ${100/count}%; padding: 0 2px;">
+        `).join('');
+
         sceneHTML = `
           <div id="scene-stage" class="bg-battle">
-             <div style="position:absolute; top:5px; left:5px; color:#ff4d4d; font-size:12px; font-weight:bold; background:rgba(0,0,0,0.5); padding:2px 5px; border-radius:4px;">⚠️ 遭遇【${mName}】</div>
-             <img id="monster-sprite" class="pixel-sprite" src="${mImg}" alt="${mName}">
+             <div style="position:absolute; top:8px; left:8px; color:#ff4d4d; font-size:14px; font-weight:bold; background:rgba(0,0,0,0.7); padding:4px 8px; border-radius:4px; box-shadow: 0 0 5px red;">⚠️ 遭遇 ${count} 隻妖獸</div>
+             <div style="display:flex; justify-content:center; align-items:flex-end; width:100%; height:100%; padding-bottom:15px;">
+               ${monsterImgsHTML}
+             </div>
           </div>
         `;
         btnHTML = `
-          <button id="attack-btn" onclick="fight()" style="background: linear-gradient(180deg, #ff4d4d, #cc0000); color:white; flex:1; padding: 12px;">⚔️ 全員攻擊</button>
+          <button id="attack-btn" onclick="fight()" style="background: linear-gradient(180deg, #ff4d4d, #cc0000); color:white; flex:1; padding: 12px; font-size: 16px;">⚔️ 全員攻擊</button>
           <button onclick="flee()" style="background: linear-gradient(180deg, #777, #444); color:white; flex:1; padding: 12px;">🏃‍♂️ 轉身逃跑</button>
+        `;
+      } else if (gameState.location === "town") {
+        // 🏰 城鎮專屬介面：商店與酒吧整合在這裡！
+        sceneHTML = `
+          <div id="scene-stage" class="bg-town">
+             <div style="background:rgba(0,0,0,0.7); padding: 6px 15px; border-radius:10px; font-weight:bold; letter-spacing: 2px; font-size:16px;">🏰 瑯嬛福地 (安全區)</div>
+          </div>
+        `;
+        btnHTML = `
+          <button onclick="explore()" style="flex:1; background: linear-gradient(180deg, #5cb85c, #449d44); color:white;">🧭 出發探索</button>
+          <button onclick="switchTab('shop')" style="flex:1; background: linear-gradient(180deg, #5bc0de, #31b0d5); color:white;">🏪 進入商店</button>
+          <button onclick="switchTab('tavern')" style="flex:1; background: linear-gradient(180deg, #f0ad4e, #ec971f); color:white;">🍻 酒吧招募</button>
         `;
       } else if (gameState.location === "camp") {
         sceneHTML = `
           <div id="scene-stage" class="bg-camp">
-             <div style="background:rgba(0,0,0,0.6); padding: 4px 10px; border-radius:10px; font-weight:bold; letter-spacing: 2px;">⛺ 營地 (溫暖的篝火)</div>
+             <div style="background:rgba(0,0,0,0.7); padding: 6px 15px; border-radius:10px; font-weight:bold; letter-spacing: 2px; font-size:16px;">⛺ 營地 (溫暖的篝火)</div>
           </div>
         `;
         btnHTML = `
@@ -392,18 +418,15 @@
           <button onclick="goTown()" style="flex:1; background: linear-gradient(180deg, #5bc0de, #31b0d5); color:white;">🏰 回城整補</button>
         `;
       } else {
-        let bgClass = gameState.location === "town" ? "bg-town" : "bg-field";
-        let infoText = gameState.location === "town" ? "🏰 瑯嬛福地 (安全區)" : "🌲 迷霧森林 (探索中)";
-        
         sceneHTML = `
-          <div id="scene-stage" class="${bgClass}">
-             <div style="background:rgba(0,0,0,0.6); padding: 4px 10px; border-radius:10px; font-weight:bold; letter-spacing: 2px;">${infoText}</div>
+          <div id="scene-stage" class="bg-field">
+             <div style="background:rgba(0,0,0,0.7); padding: 6px 15px; border-radius:10px; font-weight:bold; letter-spacing: 2px; font-size:16px;">🌲 迷霧森林 (探索中)</div>
           </div>
         `;
         btnHTML = `
-          <button onclick="explore()" style="flex:1;">🧭 往前探索</button>
-          <button onclick="useCamp()" style="flex:1; background: linear-gradient(180deg, #5cb85c, #449d44); color:white;">⛺ 野外露營</button>
-          <button onclick="goTown()" style="flex:1; background: linear-gradient(180deg, #5bc0de, #31b0d5); color:white;">🏰 回城整補</button>
+          <button onclick="explore()" style="flex:1; font-size: 15px; padding: 12px;">🧭 往前探索</button>
+          <button onclick="useCamp()" style="flex:1; background: linear-gradient(180deg, #5cb85c, #449d44); color:white;">⛺ 紮營</button>
+          <button onclick="goTown()" style="flex:1; background: linear-gradient(180deg, #5bc0de, #31b0d5); color:white;">🏰 回城</button>
         `;
       }
 
@@ -412,13 +435,13 @@
           🪙 ${warrior.gold} G | 📍 關卡: ${gameState.stage} (${gameState.steps}/${gameState.maxSteps}步)
         </div>
         ${sceneHTML}
-        <div style="display:flex; gap:5px; margin-top:5px;">
+        <div style="display:flex; gap:5px; margin-top:10px;">
           ${btnHTML}
         </div>
       `;
     } 
     else if (gameState.currentTab === "status") {
-      let html = `<div style="height:21vh; overflow-y:auto; padding: 0 2px;">`;
+      let html = `<div style="padding: 0 2px;">`; // 移除寫死的 height，讓容器自動延伸
       currentParty.forEach((char, index) => {
         let wBonus = char.weapon ? char.weapon.effect : 0;
         let aBonus = char.armor ? char.armor.effect : 0;
@@ -431,35 +454,35 @@
         html += `
         <div class="list-item" style="flex-direction: column; align-items: flex-start; cursor:pointer; ${isSelected}; background: rgba(30,30,30,0.8);" onclick="gameState.selectedCharIndex=${index}; updateUI();">
             <div style="width:100%; display:flex; justify-content: space-between; border-bottom: 1px solid #555; padding-bottom:3px; margin-bottom:3px;">
-                <span style="color:#d4af37; font-weight:bold;">${char.name} <small style="color:#aaa;">(${char.job})</small></span>
-                <span style="color:#fff;">Lv.${char.level}</span>
+                <span style="color:#d4af37; font-weight:bold; font-size:14px;">${char.name} <small style="color:#aaa;">(${char.job})</small></span>
+                <span style="color:#fff; font-weight:bold;">Lv.${char.level}</span>
             </div>
-            <div style="display:flex; justify-content:space-between; width:100%; font-size:12px; margin-bottom: 2px;">
+            <div style="display:flex; justify-content:space-between; width:100%; font-size:13px; margin-bottom: 2px;">
                 <span>🩸 HP: ${char.hp} / ${totalMaxHp}</span>
                 <span>✨ EXP: ${char.exp} / ${expReq}</span>
             </div>
-            <div style="display:flex; justify-content:space-between; width:100%; font-size:12px; margin-bottom: 4px;">
+            <div style="display:flex; justify-content:space-between; width:100%; font-size:13px; margin-bottom: 4px;">
                 <span>⚔️ 攻擊: ${char.str} <span style="color:#00ff00;">+${wBonus}</span></span>
                 <span>🍀 幸運: ${char.luck} <span style="color:#00ff00;">+${accBonus}</span></span>
             </div>
-            <div style="width:100%; font-size:11px; margin-top: 4px; border-top: 1px dashed #555; padding-top: 4px;">
-                <div style="display:flex; justify-content:space-between; margin-bottom:3px; align-items:center;">
+            <div style="width:100%; font-size:12px; margin-top: 4px; border-top: 1px dashed #555; padding-top: 6px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px; align-items:center;">
                     <span>⚔️ 武器: ${char.weapon ? `<span style="color:#17a2b8;">${char.weapon.name}</span>` : '無'}</span>
                     ${char.weapon 
-                        ? `<button onclick="event.stopPropagation(); unequipSlot(${index}, 'weapon')" style="padding:2px 6px; font-size:10px; background:#d9534f; border:none; color:white;">卸下</button>` 
-                        : `<button onclick="event.stopPropagation(); goToEquip(${index})" style="padding:2px 6px; font-size:10px; background:#666; border:none; color:white;">去裝備</button>`}
+                        ? `<button onclick="event.stopPropagation(); unequipSlot(${index}, 'weapon')" style="padding:2px 8px; font-size:11px; background:#d9534f; border:none; color:white;">卸下</button>` 
+                        : `<button onclick="event.stopPropagation(); goToEquip(${index})" style="padding:2px 8px; font-size:11px; background:#666; border:none; color:white;">去裝備</button>`}
                 </div>
-                <div style="display:flex; justify-content:space-between; margin-bottom:3px; align-items:center;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px; align-items:center;">
                     <span>🛡️ 防具: ${char.armor ? `<span style="color:#17a2b8;">${char.armor.name}</span>` : '無'}</span>
                     ${char.armor 
-                        ? `<button onclick="event.stopPropagation(); unequipSlot(${index}, 'armor')" style="padding:2px 6px; font-size:10px; background:#d9534f; border:none; color:white;">卸下</button>` 
-                        : `<button onclick="event.stopPropagation(); goToEquip(${index})" style="padding:2px 6px; font-size:10px; background:#666; border:none; color:white;">去裝備</button>`}
+                        ? `<button onclick="event.stopPropagation(); unequipSlot(${index}, 'armor')" style="padding:2px 8px; font-size:11px; background:#d9534f; border:none; color:white;">卸下</button>` 
+                        : `<button onclick="event.stopPropagation(); goToEquip(${index})" style="padding:2px 8px; font-size:11px; background:#666; border:none; color:white;">去裝備</button>`}
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span>💍 飾品: ${char.accessory ? `<span style="color:#17a2b8;">${char.accessory.name}</span>` : '無'}</span>
                     ${char.accessory 
-                        ? `<button onclick="event.stopPropagation(); unequipSlot(${index}, 'accessory')" style="padding:2px 6px; font-size:10px; background:#d9534f; border:none; color:white;">卸下</button>` 
-                        : `<button onclick="event.stopPropagation(); goToEquip(${index})" style="padding:2px 6px; font-size:10px; background:#666; border:none; color:white;">去裝備</button>`}
+                        ? `<button onclick="event.stopPropagation(); unequipSlot(${index}, 'accessory')" style="padding:2px 8px; font-size:11px; background:#d9534f; border:none; color:white;">卸下</button>` 
+                        : `<button onclick="event.stopPropagation(); goToEquip(${index})" style="padding:2px 8px; font-size:11px; background:#666; border:none; color:white;">去裝備</button>`}
                 </div>
             </div>
         </div>`;
@@ -469,20 +492,27 @@
     }
     else if (gameState.currentTab === "shop") {
       let cat = gameState.shopCategory;
+      // 🛍️ 商店的標題區域現在是黏滯的 (Sticky)，往下捲動時不會消失
       let html = `
-        <div class="shop-cat-group">
-          <button class="shop-cat-btn ${cat==='medicine'?'active':''}" onclick="switchShopCat('medicine')">藥品</button>
-          <button class="shop-cat-btn ${cat==='weapon'?'active':''}" onclick="switchShopCat('weapon')">武器</button>
-          <button class="shop-cat-btn ${cat==='armor'?'active':''}" onclick="switchShopCat('armor')">衣服</button>
-          <button class="shop-cat-btn ${cat==='accessory'?'active':''}" onclick="switchShopCat('accessory')">首飾</button>
+        <div style="position: sticky; top: 0; background: rgba(25, 25, 25, 0.95); z-index: 5; padding-bottom: 5px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; align-items:center;">
+               <span style="color:#ffd700; font-weight:bold; font-size: 16px;">🏪 城鎮商店</span>
+               <button onclick="switchTab('adventure')" style="padding:6px 12px; font-size:12px; background:#555; color:white; border:none;">🔙 返回城鎮</button>
+            </div>
+            <div class="shop-cat-group">
+              <button class="shop-cat-btn ${cat==='medicine'?'active':''}" onclick="switchShopCat('medicine')">藥品</button>
+              <button class="shop-cat-btn ${cat==='weapon'?'active':''}" onclick="switchShopCat('weapon')">武器</button>
+              <button class="shop-cat-btn ${cat==='armor'?'active':''}" onclick="switchShopCat('armor')">衣服</button>
+              <button class="shop-cat-btn ${cat==='accessory'?'active':''}" onclick="switchShopCat('accessory')">首飾</button>
+            </div>
         </div>
-        <div style="height:14vh; overflow-y:auto;">
+        <div>
       `;
       ITEM_DATABASE[cat].forEach(item => {
         let disabled = warrior.gold < item.price ? "disabled style='background:#555; border:none; color:#888;'" : "";
         html += `
           <div class="list-item">
-            <div><b style="color:#d4af37;">${item.name}</b> <br><small style="color:#aaa;">${item.desc}</small></div>
+            <div><b style="color:#d4af37; font-size:14px;">${item.name}</b> <br><small style="color:#aaa;">${item.desc}</small></div>
             <button onclick="buyItem('${item.name}','${cat}',${item.price},${item.effect})" ${disabled}>💰${item.price}</button>
           </div>`;
       });
@@ -490,35 +520,48 @@
       subView.innerHTML = html;
     } else if (gameState.currentTab === "inventory") {
       let targetName = currentParty[gameState.selectedCharIndex]?.name || "無";
-      let html = `<div style="text-align:center; margin-bottom:5px; color:#aaa; font-size:11px;">目前選擇操作對象：<span style="color:#ffd700; font-weight:bold;">${targetName}</span></div>`;
-      html += `<div style="height:14vh; overflow-y:auto;">`;
-      if(inventory.length === 0) html += `<div style="color:#777;text-align:center;margin-top:20px;">背包空空如也</div>`;
+      let html = `
+        <div style="position: sticky; top: 0; background: rgba(25, 25, 25, 0.95); z-index: 5; padding-bottom: 5px;">
+            <div style="text-align:center; margin-bottom:5px; color:#aaa; font-size:12px;">目前選擇操作對象：<span style="color:#ffd700; font-weight:bold; font-size:14px;">${targetName}</span></div>
+        </div>
+        <div>
+      `;
+      if(inventory.length === 0) html += `<div style="color:#777;text-align:center;margin-top:30px;">背包空空如也</div>`;
       inventory.forEach(item => {
         let actionBtn = "";
         if (item.type === "medicine") {
-          actionBtn = `<button onclick="useMedicine(${item.id})" style="padding:4px 8px; font-size:11px; background: #28a745; color:white; border:none;">使用</button>`;
+          actionBtn = `<button onclick="useMedicine(${item.id})" style="padding:6px 12px; font-size:12px; background: #28a745; color:white; border:none;">使用</button>`;
         } else if (["weapon", "armor", "accessory"].includes(item.type)) {
-          actionBtn = `<button onclick="equipItem(${item.id})" style="padding:4px 8px; font-size:11px; background: #17a2b8; color:white; border:none;">${item.equipped?'卸下':'裝備'}</button>`;
+          actionBtn = `<button onclick="equipItem(${item.id})" style="padding:6px 12px; font-size:12px; background: #17a2b8; color:white; border:none;">${item.equipped?'卸下':'裝備'}</button>`;
         }
         html += `
           <div class="list-item">
-            <span>${item.name} x${item.quantity} <small style="color:#ffd700;">${item.equipped?'[已穿戴]':''}</small></span>
+            <span style="font-size:14px;">${item.name} x${item.quantity} <small style="color:#ffd700;">${item.equipped?'[已穿戴]':''}</small></span>
             ${actionBtn}
           </div>`;
       });
       html += `</div>`;
       subView.innerHTML = html;
     } else if (gameState.currentTab === "tavern") {
-      let html = `<div style="height:21vh; overflow-y:auto;">`;
+      // 🍻 酒吧的標題區域也變成黏滯的
+      let html = `
+        <div style="position: sticky; top: 0; background: rgba(25, 25, 25, 0.95); z-index: 5; padding-bottom: 5px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; align-items:center;">
+               <span style="color:#ffd700; font-weight:bold; font-size: 16px;">🍻 酒吧 (招募夥伴)</span>
+               <button onclick="switchTab('adventure')" style="padding:6px 12px; font-size:12px; background:#555; color:white; border:none;">🔙 返回城鎮</button>
+            </div>
+        </div>
+        <div>
+      `;
       reservePool.forEach((char, index) => {
         html += `
           <div class="list-item">
-            <span><b>${char.name}</b> <small>(${char.job} Lv.${char.level})</small></span>
-            <button onclick="joinParty(${index})" style="padding:4px 8px; font-size:11px;">上陣</button>
+            <span style="font-size:14px;"><b>${char.name}</b> <small>(${char.job} Lv.${char.level})</small></span>
+            <button onclick="joinParty(${index})" style="padding:6px 12px; font-size:12px;">上陣</button>
           </div>`;
       });
       if(currentParty.length > 1) {
-        html += `<button onclick="restParty()" style="width:100%; padding:8px; margin-top:5px; background:#555; color:white; border:none;">💤 遣散最後隊員回酒吧</button>`;
+        html += `<button onclick="restParty()" style="width:100%; padding:10px; margin-top:10px; background:#555; color:white; border:none;">💤 遣散最後隊員回酒吧</button>`;
       }
       html += `</div>`;
       subView.innerHTML = html;
@@ -550,6 +593,7 @@
     
     entry.innerHTML = text;
     logPanel.appendChild(entry);
+    // 確保日誌捲動到底部
     logPanel.scrollTop = logPanel.scrollHeight; 
 
     if (isCrit) {
@@ -648,9 +692,13 @@
     
     if (roll < 0.60) { 
       gameState.location = "battle"; 
-      let randIdx = Math.floor(Math.random() * MONSTER_DATABASE.length);
-      gameState.currentMonster = MONSTER_DATABASE[randIdx];
-      log(`⚠️ 警告：前方迷霧中衝出一隻【${gameState.currentMonster.name}】！`); 
+      let monsterCount = Math.floor(Math.random() * 5) + 1;
+      gameState.currentMonsters = [];
+      for(let i=0; i<monsterCount; i++) {
+        let randIdx = Math.floor(Math.random() * MONSTER_DATABASE.length);
+        gameState.currentMonsters.push(MONSTER_DATABASE[randIdx]);
+      }
+      log(`⚠️ 警告：前方迷霧中衝出了 【${monsterCount}】 隻妖獸！`); 
     } 
     else if (roll < 0.70) {
       log("📦 發現寶箱！獲得 💰80 金幣。");
@@ -688,26 +736,34 @@
     });
     
     const stage = document.getElementById("scene-stage");
-    const monsterImg = document.getElementById("monster-sprite");
-    let mName = gameState.currentMonster ? gameState.currentMonster.name : "妖獸";
-    
-    const dmgText = document.createElement("div");
-    dmgText.className = "damage-text";
-    dmgText.innerText = `-${totalDamage}${anyCrit ? '!!' : ''}`;
-    dmgText.style.left = `calc(50% + ${Math.random() * 20 - 10}px)`;
-    dmgText.style.top = "40%";
-    stage.appendChild(dmgText);
+    let count = gameState.currentMonsters.length;
+    let dmgShare = Math.floor(totalDamage / count);
 
-    monsterImg.classList.add("hit-flash");
-    setTimeout(() => monsterImg.classList.remove("hit-flash"), 150);
+    gameState.currentMonsters.forEach((m, idx) => {
+      const monsterImg = document.getElementById(`monster-sprite-${idx}`);
+      if(monsterImg) {
+        monsterImg.classList.add("hit-flash");
+        setTimeout(() => monsterImg.classList.remove("hit-flash"), 150);
 
-    if (anyCrit) log(`💥 💥 爆擊！小隊合擊造成 ${totalDamage} 點碎骨傷害！`, true); 
-    else log(`⚔️ 小隊輪番斬擊，對 ${mName} 造成 ${totalDamage} 點傷害。`);
+        const dmgText = document.createElement("div");
+        dmgText.className = "damage-text";
+        dmgText.innerText = `-${dmgShare}${anyCrit ? '!!' : ''}`;
+        dmgText.style.left = `calc(${10 + (80 / count) * idx}% + ${Math.random() * 10 - 5}px)`;
+        dmgText.style.top = "50%";
+        stage.appendChild(dmgText);
+      }
+    });
+
+    if (anyCrit) log(`💥 💥 爆擊！小隊合擊對 ${count} 隻妖獸造成大量傷害！`, true); 
+    else log(`⚔️ 小隊輪番斬擊，迅速清剿了 ${count} 隻妖獸。`);
 
     setTimeout(() => {
-      let totalExpGain = 40;
+      let totalExpGain = 40 * count;
+      let goldGain = 10 * count;
+      warrior.gold += goldGain;
+      
       let expPerMember = Math.floor(totalExpGain / currentParty.length);
-      log(`🎉 戰鬥勝利！每位上陣夥伴獲得經驗值 +${expPerMember}。`);
+      log(`🎉 戰鬥勝利！獲得 💰${goldGain} 金幣，每位夥伴獲得經驗值 +${expPerMember}。`);
       
       currentParty.forEach(char => {
         char.exp += expPerMember;
@@ -739,7 +795,6 @@
     let tent = inventory.find(i => i.type === "tent");
     if (tent && tent.quantity > 0) {
       tent.quantity--;
-      // 🔥 切換為營地狀態，並恢復全體 HP
       gameState.location = "camp";
       currentParty.forEach(char => {
         let bonusHp = (char.armor ? char.armor.effect : 0);
